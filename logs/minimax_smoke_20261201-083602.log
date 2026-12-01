@@ -1,0 +1,20 @@
+{
+  "ticket": {
+    "id": "T008",
+    "day": 1,
+    "agent": "support",
+    "text": "Checkout fails for Aiko R. with error PSP-4012 after the 3-D Secure screen, EU card, authentication timed out."
+  },
+  "expected": "PSP_3DS_TIMEOUT_EU",
+  "model": "minimax:MiniMax-M2.7",
+  "raw": "<think>We need exactly three lines. Root cause likely PSP_3DS_TIMEOUT_EU. Resolution advise retry maybe alternative payment/contact bank. Need one/two sentences. Why one sentence. Ensure 3 lines.</think>\n\nROOT_CAUSE: PSP_3DS_TIMEOUT_EU\nRESOLUTION: Ask Aiko R. to retry checkout or use another EU payment method; if the timeout persists, advise contacting their card issuer to authorize the transaction.\nWHY: PSP-4012 indicates that the payment service provider timed out while processing 3-D Secure authentication for the EU card.",
+  "parsed": {
+    "root_cause": "PSP_3DS_TIMEOUT_EU",
+    "resolution": "Ask Aiko R. to retry checkout or use another EU payment method; if the timeout persists, advise contacting their card issuer to authorize the transaction.",
+    "why": "PSP-4012 indicates that the payment service provider timed out while processing 3-D Secure authentication for the EU card."
+  },
+  "prompt_tokens": 471,
+  "completion_tokens": 117,
+  "usage_source": "provider",
+  "latency_ms": 3208
+}

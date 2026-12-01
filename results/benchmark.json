@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-01T00:35:57+00:00",
+  "note": "Real run of this code on SYNTHETIC tickets. Token counts are estimates (chars/4) unless usage_source says provider.",
+  "config": {
+    "seed": 7,
+    "tickets": 76,
+    "llm": "offline",
+    "memory_backend": "local",
+    "reuse_threshold": 0.3,
+    "python": "3.13.5"
+  },
+  "full_history": {
+    "tickets": 76,
+    "llm_calls": 76,
+    "prompt_tokens": 228892,
+    "completion_tokens": 5166,
+    "total_tokens": 234058,
+    "avg_prompt_tokens_per_ticket": 3011.7,
+    "max_prompt_tokens_single_call": 5817,
+    "usage_source": [
+      "estimate"
+    ],
+    "repeat_tickets": 61,
+    "repeat_tickets_resolved_again_by_llm": 61,
+    "repeat_resolution_rate": 1.0,
+    "memory_reuses": 0,
+    "cross_agent_reuses": 0,
+    "wrong_reuses": 0,
+    "accuracy": 0.961,
+    "accuracy_vague_tickets": 0.893,
+    "unknown_escalations": 0,
+    "memory_searches": 0,
+    "memory_adds": 0
+  },
+  "shared_memory": {
+    "tickets": 76,
+    "llm_calls": 41,
+    "prompt_tokens": 15814,
+    "completion_tokens": 2759,
+    "total_tokens": 18573,
+    "avg_prompt_tokens_per_ticket": 208.1,
+    "max_prompt_tokens_single_call": 532,
+    "usage_source": [
+      "estimate",
+      "none"
+    ],
+    "repeat_tickets": 61,
+    "repeat_tickets_resolved_again_by_llm": 26,
+    "repeat_resolution_rate": 0.426,
+    "memory_reuses": 35,
+    "cross_agent_reuses": 11,
+    "wrong_reuses": 1,
+    "accuracy": 0.961,
+    "accuracy_vague_tickets": 0.893,
+    "unknown_escalations": 0,
+    "memory_searches": 76,
+    "memory_adds": 41
+  },
+  "deltas": {
+    "prompt_tokens_reduction_pct": 93.1,
+    "llm_calls_reduction_pct": 46.1,
+    "repeat_resolution_rate": {
+      "full_history": 1.0,
+      "shared_memory": 0.426
+    },
+    "accuracy": {
+      "full_history": 0.961,
+      "shared_memory": 0.961
+    }
+  },
+  "runtime_s": 0.05,
+  "threshold_sweep_local": [
+    {
+      "reuse_threshold": 0.15,
+      "llm_calls": 25,
+      "prompt_tokens": 8092,
+      "memory_reuses": 51,
+      "wrong_reuses": 1,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 0.164
+    },
+    {
+      "reuse_threshold": 0.2,
+      "llm_calls": 30,
+      "prompt_tokens": 10294,
+      "memory_reuses": 46,
+      "wrong_reuses": 1,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 0.246
+    },
+    {
+      "reuse_threshold": 0.25,
+      "llm_calls": 37,
+      "prompt_tokens": 13711,
+      "memory_reuses": 39,
+      "wrong_reuses": 1,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 0.361
+    },
+    {
+      "reuse_threshold": 0.3,
+      "llm_calls": 41,
+      "prompt_tokens": 15814,
+      "memory_reuses": 35,
+      "wrong_reuses": 1,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 0.426
+    },
+    {
+      "reuse_threshold": 0.35,
+      "llm_calls": 45,
+      "prompt_tokens": 18141,
+      "memory_reuses": 31,
+      "wrong_reuses": 1,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 0.492
+    },
+    {
+      "reuse_threshold": 0.4,
+      "llm_calls": 49,
+      "prompt_tokens": 20203,
+      "memory_reuses": 27,
+      "wrong_reuses": 1,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 0.557
+    },
+    {
+      "reuse_threshold": 0.5,
+      "llm_calls": 56,
+      "prompt_tokens": 23776,
+      "memory_reuses": 20,
+      "wrong_reuses": 0,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 0.672
+    },
+    {
+      "reuse_threshold": 0.6,
+      "llm_calls": 59,
+      "prompt_tokens": 25386,
+      "memory_reuses": 17,
+      "wrong_reuses": 0,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 0.721
+    },
+    {
+      "reuse_threshold": 1.01,
+      "llm_calls": 76,
+      "prompt_tokens": 34666,
+      "memory_reuses": 0,
+      "wrong_reuses": 0,
+      "accuracy": 0.961,
+      "repeat_resolution_rate": 1.0
+    }
+  ]
+}

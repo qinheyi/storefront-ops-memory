@@ -1,0 +1,12 @@
+Ticket T020 (day 2, handled by inventory agent, mode=shared_memory)
+  Text: Returns spike for MUG-CER-01 since we moved to the new packaging supplier, units arrived broken.
+  Decision: ROOT_CAUSE=PACKAGING_BREAKAGE_MUG
+  Fix: New packaging supplier's thinner inserts break MUG-CER-01: refund or reship without return, switch back to double-wall inserts, claim the cost from the supplier.
+  Path: memory_reuse  (LLM calls: 0, prompt tokens: 0 [none])
+  Memory search (local, reuse threshold 0.3):
+    - 00000000-0000-0000-0000-000000000001 score=0.3365 by support on T001: ROOT_CAUSE=PACKAGING_BREAKAGE_MUG
+    - 00000000-0000-0000-0000-000000000009 score=0.2332 by refunds on T009: ROOT_CAUSE=PACKAGING_BREAKAGE_MUG
+    - 00000000-0000-0000-0000-000000000003 score=0.2295 by support on T003: ROOT_CAUSE=PACKAGING_BREAKAGE_MUG
+  Reused learning from the support agent (ticket T001) - cross-agent reuse
+  Why: reused memory 00000000-0000-0000-0000-000000000001 (score 0.34 >= 0.3) learned by support on T001
+  Evaluator (ground truth, hidden from agents): correct - expected PACKAGING_BREAKAGE_MUG
