@@ -1,4 +1,5 @@
 import json
+import re
 import os
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
@@ -77,6 +78,7 @@ def test_benchmark_writes_results(tmp_path):
 class FakeMeko(BaseHTTPRequestHandler):
     seen = []
     store = []
+    convs = 0
 
     def log_message(self, *a):
         pass
@@ -90,7 +92,20 @@ class FakeMeko(BaseHTTPRequestHandler):
             result = {"protocolVersion": "2025-06-18", "capabilities": {"tools": {}}, "serverInfo": {"name": "fake"}}
         else:
             name, args = body["params"]["name"], body["params"]["arguments"]
-            if name == "memory_add":
+            # constraints observed on real Meko Cloud (2026-12-15): metadata must be a JSON string,
+            # conversation_id must be a conversation id in hex returned by conversation_create
+            err = None
+            if isinstance(args.get("metadata"), (dict, list)):
+                err = "1 validation error: metadata Input should be a valid string"
+            elif name in ("memory_add", "context_search") and not re.fullmatch(r"[0-9a-f]{32}", str(args.get("conversation_id", ""))):
+                err = f"invalid literal for int() with base 16: {args.get('conversation_id')!r}"
+            if err:
+                result = {"content": [{"type": "text", "text": err}], "isError": True}
+            elif name == "conversation_create":
+                FakeMeko.convs += 1
+                reply = {"id": f"{FakeMeko.convs:032x}", "agent_id": args.get("agent_id")}
+                result = {"content": [{"type": "text", "text": json.dumps(reply)}], "isError": False}
+            elif name == "memory_add":
                 FakeMeko.store.append(args)
                 reply = {"id": f"m{len(FakeMeko.store)}", "status": "ok"}
             elif name == "context_search":
@@ -98,9 +113,10 @@ class FakeMeko(BaseHTTPRequestHandler):
                                                  "metadata": s.get("metadata")} for i, s in enumerate(FakeMeko.store)],
                                      "knowledge_base": [], "conversation": {"hits": [], "thread": []}},
                          "token_savings": {"tokens_sent": 200}, "match_quality": "high"}
-            else:
+            elif not err:
                 reply = {"conversation_id": "c1"}
-            result = {"content": [{"type": "text", "text": json.dumps(reply)}], "structuredContent": {"result": reply}}
+            if not err and name != "conversation_create":
+                result = {"content": [{"type": "text", "text": json.dumps(reply)}], "structuredContent": {"result": reply}}
         data = json.dumps({"jsonrpc": "2.0", "id": body["id"], "result": result}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
@@ -144,3 +160,34 @@ def test_shared_pipeline_on_meko_backend(fake_meko):
     assert traces[0]["path"] == "llm" and traces[0]["memory_backend"] == "meko"
     names = [s["body"]["params"]["name"] for s in FakeMeko.seen if s["body"].get("method") == "tools/call"]
     assert "conversation_add_message" in names  # decision traces stored in Meko
+
+
+def test_meko_real_shapes_metadata_string_and_conversation_uuid(fake_meko):
+    """Real Meko rejects dict metadata and non-hex conversation ids; both used to fail silently."""
+    m = MekoMemory(api_key="mko_tkn_test", url=fake_meko)
+    assert re.fullmatch(r"[0-9a-f]{32}", m.conversation_id)
+    mid = m.add("ROOT_CAUSE=X | test", "support", {"root_cause": "X", "agent": "support"})
+    assert mid == "m1"
+    hits = m.search("test", "refunds", 3)
+    assert hits and hits[0].metadata["root_cause"] == "X"
+    calls = [s["body"]["params"] for s in FakeMeko.seen if s["body"].get("method") == "tools/call"]
+    add = next(c for c in calls if c["name"] == "memory_add")["arguments"]
+    assert isinstance(add["metadata"], str) and json.loads(add["metadata"])["root_cause"] == "X"
+    assert add["conversation_id"] == m.conversation_id
+
+
+def test_meko_tool_error_is_raised(fake_meko):
+    m = MekoMemory(api_key="mko_tkn_test", url=fake_meko)
+    m.conversation_id = "sfom-not-hex"  # what the old client sent
+    with pytest.raises(MekoError):
+        m.search("test", "support", 3)
+
+
+def test_meko_trace_uses_conversation_of_same_agent(fake_meko):
+    m = MekoMemory(api_key="mko_tkn_test", url=fake_meko)
+    m.record_trace("refunds", "ticket", "ROOT_CAUSE=X", "why", {"ticket_id": "T001"})
+    calls = [s["body"]["params"] for s in FakeMeko.seen if s["body"].get("method") == "tools/call"]
+    created = {json.loads(json.dumps(c))["arguments"].get("agent_id") for c in calls if c["name"] == "conversation_create"}
+    msg = next(c for c in calls if c["name"] == "conversation_add_message")["arguments"]
+    assert "refunds" in created and re.fullmatch(r"[0-9a-f]{32}", msg["conversation_id"])
+    assert isinstance(msg["metadata"], str)

@@ -1,0 +1,19 @@
+{
+  "memory_id": "",
+  "hits": [],
+  "raw": {
+    "text": "Error calling tool 'context_search': invalid literal for int() with base 16: 'sfom20261215083051'"
+  },
+  "calls": [
+    {
+      "tool": "memory_add",
+      "ms": 304,
+      "ok": true
+    },
+    {
+      "tool": "context_search",
+      "ms": 435,
+      "ok": true
+    }
+  ]
+}

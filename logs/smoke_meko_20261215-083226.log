@@ -1,0 +1,131 @@
+{
+  "memory_id": "a1a84a05-c1b1-4345-97e5-c81080a36422",
+  "hits": [
+    {
+      "id": "08f75d8b-343d-4880-a6c9-2e92c5cdce29",
+      "text": "ROOT_CAUSE=SMOKE_TEST_B | storefront-ops-memory agent scope probe",
+      "score": 0.5128,
+      "agent_id": "support",
+      "metadata": {
+        "agent": "support",
+        "smoke": true,
+        "meko_datapack_id": "f84faef7-22ef-4873-bab8-07980d5d0e4d"
+      },
+      "source": "memory"
+    },
+    {
+      "id": "a1a84a05-c1b1-4345-97e5-c81080a36422",
+      "text": "ROOT_CAUSE=SMOKE_TEST | storefront-ops-memory connectivity check",
+      "score": 0.3285,
+      "agent_id": "support",
+      "metadata": {
+        "smoke": true,
+        "meko_datapack_id": "f84faef7-22ef-4873-bab8-07980d5d0e4d"
+      },
+      "source": "memory"
+    },
+    {
+      "id": "3ddbd541-0442-4e28-92ae-64a1354891df",
+      "text": "ROOT_CAUSE=SMOKE_TEST | storefront-ops-memory connectivity check 3",
+      "score": 0.3245,
+      "agent_id": "storefront_ops",
+      "metadata": {
+        "agent": "support",
+        "smoke": true,
+        "meko_datapack_id": "f84faef7-22ef-4873-bab8-07980d5d0e4d"
+      },
+      "source": "memory"
+    }
+  ],
+  "raw": {
+    "results": {
+      "knowledge_base": [],
+      "memory": [
+        {
+          "id": "08f75d8b-343d-4880-a6c9-2e92c5cdce29",
+          "memory": "ROOT_CAUSE=SMOKE_TEST_B | storefront-ops-memory agent scope probe",
+          "hash": "5ca04458aed36766529fe3768321de23",
+          "metadata": {
+            "agent": "support",
+            "smoke": true,
+            "meko_datapack_id": "f84faef7-22ef-4873-bab8-07980d5d0e4d"
+          },
+          "score": 0.5127723847098897,
+          "created_at": "2026-12-15T00:31:44.755744+00:00",
+          "updated_at": "2026-12-15T00:31:44.755744+00:00",
+          "raw_similarity_score": 0.5127723847098897,
+          "user_id": "c48fcf1c-7742-4d9f-b54f-9ed9ad80bc75",
+          "agent_id": "support",
+          "run_id": "83c814e07bd3be0c8a6f89604fbaf349",
+          "role": "user"
+        },
+        {
+          "id": "a1a84a05-c1b1-4345-97e5-c81080a36422",
+          "memory": "ROOT_CAUSE=SMOKE_TEST | storefront-ops-memory connectivity check",
+          "hash": "fa0fbfcb22a0c32a003d266f2601df94",
+          "metadata": {
+            "smoke": true,
+            "meko_datapack_id": "f84faef7-22ef-4873-bab8-07980d5d0e4d"
+          },
+          "score": 0.3284582166767722,
+          "created_at": "2026-12-15T00:32:28.145341+00:00",
+          "updated_at": "2026-12-15T00:32:28.145341+00:00",
+          "raw_similarity_score": 0.6412431452874958,
+          "user_id": "c48fcf1c-7742-4d9f-b54f-9ed9ad80bc75",
+          "agent_id": "support",
+          "run_id": "c9927bff360f98a2e7e8bd37113e32a2",
+          "role": "user"
+        },
+        {
+          "id": "3ddbd541-0442-4e28-92ae-64a1354891df",
+          "memory": "ROOT_CAUSE=SMOKE_TEST | storefront-ops-memory connectivity check 3",
+          "hash": "c2f36f2a6f60d99033458ed64e38ab92",
+          "metadata": {
+            "agent": "support",
+            "smoke": true,
+            "meko_datapack_id": "f84faef7-22ef-4873-bab8-07980d5d0e4d"
+          },
+          "score": 0.3244503406301566,
+          "created_at": "2026-12-15T00:31:21.219208+00:00",
+          "updated_at": "2026-12-15T00:31:21.219208+00:00",
+          "raw_similarity_score": 0.6332273931942646,
+          "user_id": "c48fcf1c-7742-4d9f-b54f-9ed9ad80bc75",
+          "agent_id": "storefront_ops",
+          "run_id": "83c814e07bd3be0c8a6f89604fbaf349",
+          "role": "user"
+        }
+      ],
+      "conversation": {
+        "hits": [],
+        "thread": []
+      }
+    },
+    "token_savings": {
+      "total_tokens": 10000,
+      "memory": {
+        "tokens_sent": 600,
+        "tokens_saved": 9400
+      },
+      "tokens_saved": 9400
+    },
+    "match_quality": "mid",
+    "agent_hint": "Partial match: use these results, and tell the user what is missing."
+  },
+  "calls": [
+    {
+      "tool": "conversation_create",
+      "ms": 551,
+      "ok": true
+    },
+    {
+      "tool": "memory_add",
+      "ms": 543,
+      "ok": true
+    },
+    {
+      "tool": "context_search",
+      "ms": 1336,
+      "ok": true
+    }
+  ]
+}

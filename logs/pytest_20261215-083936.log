@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.5, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /workspace/ai-competition/2026-11-30-contextcon/app
+collecting ... collected 12 items
+
+tests/test_core.py::test_dataset_is_synthetic_and_deterministic PASSED   [  8%]
+tests/test_core.py::test_local_memory_ranks_relevant_first PASSED        [ 16%]
+tests/test_core.py::test_offline_llm_needs_context_for_vague_tickets PASSED [ 25%]
+tests/test_core.py::test_shared_memory_reuses_across_agents_without_llm_call PASSED [ 33%]
+tests/test_core.py::test_full_history_prompt_grows PASSED                [ 41%]
+tests/test_core.py::test_benchmark_writes_results PASSED                 [ 50%]
+tests/test_core.py::test_meko_requires_key PASSED                        [ 58%]
+tests/test_core.py::test_meko_memory_protocol PASSED                     [ 66%]
+tests/test_core.py::test_shared_pipeline_on_meko_backend PASSED          [ 75%]
+tests/test_core.py::test_meko_real_shapes_metadata_string_and_conversation_uuid PASSED [ 83%]
+tests/test_core.py::test_meko_tool_error_is_raised PASSED                [ 91%]
+tests/test_core.py::test_meko_trace_uses_conversation_of_same_agent PASSED [100%]
+
+============================== 12 passed in 2.66s ==============================

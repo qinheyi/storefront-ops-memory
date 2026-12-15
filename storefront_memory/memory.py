@@ -147,7 +147,7 @@ class MekoMemory(Memory):
         self.datapack_id = datapack_id or os.environ.get("MEKO_DATAPACK") or None
         # one run id per benchmark run so we can filter / clean up this run's memories later
         self.run_id = run_id or f"sfom-{time.strftime('%Y%m%d-%H%M%S')}"
-        self.conversation_id = self.run_id  # context_search requires a conversation_id
+        self.conversation_id = self.run_id  # placeholder until conversation_create below
         self.timeout = timeout
         self.store_traces = store_traces
         self.session_id: str | None = None
@@ -155,6 +155,10 @@ class MekoMemory(Memory):
         self._trace_conversations: dict[str, str] = {}
         self.calls: list[dict] = []  # local log of every MCP call (tool, ms, ok)
         self._initialize()
+        # Real Meko requires conversation_id to be a conversation UUID (32 hex) returned by
+        # conversation_create; a label like "sfom-20261215-083051" is rejected by context_search.
+        self.conversation_id = self._create_conversation("storefront-ops", f"{self.run_id} memories", self.run_id) \
+            or self.run_id
 
     # -- JSON-RPC plumbing
     def _post(self, payload: dict) -> dict | None:
@@ -226,6 +230,10 @@ class MekoMemory(Memory):
     def _parse_tool_result(result: Any) -> Any:
         if not isinstance(result, dict):
             return result
+        if result.get("isError"):
+            # tool-level errors (validation, quota, ...) come back as a normal result with isError=true
+            texts = " ".join(str(c.get("text", "")) for c in result.get("content") or [] if isinstance(c, dict))
+            raise MekoError(f"tool error: {texts[:500]}")
         sc = result.get("structuredContent")
         if isinstance(sc, dict):
             return sc.get("result", sc)
@@ -240,7 +248,8 @@ class MekoMemory(Memory):
     # -- Memory interface
     def add(self, text: str, agent_id: str, metadata: dict | None = None) -> str:
         res = self.call_tool("memory_add", {"text": text, "agent_id": agent_id, "conversation_id": self.conversation_id,
-                                            "run_id": self.run_id, "metadata": metadata or {}})
+                                            "run_id": self.run_id,
+                                            "metadata": json.dumps(metadata or {}, ensure_ascii=False)})
         if not isinstance(res, dict):
             return ""
         mid = _first(res, "id", "memory_id")
@@ -271,21 +280,26 @@ class MekoMemory(Memory):
         hits.sort(key=lambda h: -h.score)
         return hits[:limit]
 
+    def _create_conversation(self, agent_id: str, title: str, session_id: str) -> str:
+        res = self.call_tool("conversation_create", {"agent_id": agent_id, "session_id": session_id,
+                                                     "title": title, "run_id": self.run_id})
+        return str(_first(res, "conversation_id", "id") or "") if isinstance(res, dict) else ""
+
     def record_trace(self, agent_id: str, ticket_text: str, decision: str, reasoning: str, metadata: dict) -> None:
         if not self.store_traces:
             return
         conv = self._trace_conversations.get(agent_id)
         if conv is None:
-            res = self.call_tool("conversation_create", {"agent_id": agent_id, "session_id": self.run_id,
-                                                         "title": f"{agent_id} decisions {self.run_id}",
-                                                         "run_id": self.run_id})
-            conv = str(_first(res, "conversation_id", "id") or "") if isinstance(res, dict) else ""
+            # conversation_add_message requires agent_id to match the one used in conversation_create
+            conv = self._create_conversation(agent_id, f"{agent_id} decisions {self.run_id}",
+                                             f"{self.run_id}-{agent_id}")
             if not conv:
                 return
             self._trace_conversations[agent_id] = conv
         self.call_tool("conversation_add_message", {"conversation_id": conv, "agent_id": agent_id,
                                                     "input": ticket_text, "output": decision,
-                                                    "reasoning": reasoning, "metadata": metadata})
+                                                    "reasoning": reasoning,
+                                                    "metadata": json.dumps(metadata or {}, ensure_ascii=False)})
 
 
 def _first(d: Any, *keys: str) -> Any:

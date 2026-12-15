@@ -1,0 +1,12 @@
+Ticket T069 (day 6, handled by refunds agent, mode=shared_memory)
+  Text: Customer Emma M. wants money back for #28856, SpeedPost shipment.
+  Decision: ROOT_CAUSE=FRIENDLY_FRAUD_SIGNED_POD
+  Fix: Delivered with signed proof of delivery: contest the chargeback with the SpeedPost signed POD, GPS scan and order IP match; flag the account for manual review.
+  Path: memory_reuse  (LLM calls: 0, prompt tokens: 0 [none])
+  Memory search (meko, reuse threshold 0.53):
+    - 392a09f6-c8f8-4803-81a0-a5da5af04eb3 score=0.618 by refunds on T066: ROOT_CAUSE=FRIENDLY_FRAUD_SIGNED_POD
+    - aa114238-8272-44c9-af03-a94ffea56760 score=0.5305 by refunds on T019: ROOT_CAUSE=FRIENDLY_FRAUD_SIGNED_POD
+    - 43984e85-9acd-4777-bec9-fc00425b2704 score=0.5157 by support on T036: ROOT_CAUSE=CARRIER_HUB_OUTAGE_SPEEDPOST
+  Reused learning from the refunds agent (ticket T066)
+  Why: reused memory 392a09f6-c8f8-4803-81a0-a5da5af04eb3 (score 0.62 >= 0.53) learned by refunds on T066
+  Evaluator (ground truth, hidden from agents): WRONG - expected CARRIER_HUB_OUTAGE_SPEEDPOST

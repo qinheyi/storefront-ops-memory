@@ -1,0 +1,12 @@
+APPROXIMATE offline replay using recorded Meko hits from the threshold-0.30 run (not a real Meko run).
+Limitation: scores of memories that were never written in the real run are unknown, so once the replay writes new memories it cannot score them.
+recorded real run at 0.30: acc 0.368, llm_calls 12, reuses 64, wrong_reuses 42, memories 6
+0.3 {'acc': 0.368, 'llm_calls': 12, 'reuses': 64, 'wrong_reuses': 42, 'memories': 6}
+0.35 {'acc': 0.526, 'llm_calls': 28, 'reuses': 48, 'wrong_reuses': 26, 'memories': 6}
+0.4 {'acc': 0.592, 'llm_calls': 39, 'reuses': 37, 'wrong_reuses': 17, 'memories': 6}
+0.45 {'acc': 0.75, 'llm_calls': 56, 'reuses': 20, 'wrong_reuses': 4, 'memories': 6}
+0.5 {'acc': 0.763, 'llm_calls': 58, 'reuses': 18, 'wrong_reuses': 2, 'memories': 6}
+0.53 {'acc': 0.763, 'llm_calls': 62, 'reuses': 14, 'wrong_reuses': 0, 'memories': 6}
+0.55 {'acc': 0.763, 'llm_calls': 63, 'reuses': 13, 'wrong_reuses': 0, 'memories': 6}
+0.6 {'acc': 0.763, 'llm_calls': 66, 'reuses': 10, 'wrong_reuses': 0, 'memories': 6}
+0.65 {'acc': 0.763, 'llm_calls': 66, 'reuses': 10, 'wrong_reuses': 0, 'memories': 6}

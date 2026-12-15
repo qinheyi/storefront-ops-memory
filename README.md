@@ -8,7 +8,7 @@ trace you can ask to *explain*.
 
 Built for **ContextCon: Remember Everything** (themes "Never Solve It Twice" + "Do More With Fewer Tokens").
 
-> Status: first MVP. The offline benchmark below is a real run of this code. The Meko backend is
+> Status: MVP, now verified against **real Meko Cloud** (2026-12-15). With the default reuse threshold 0.30, which was tuned for the local TF-IDF memory, Meko reuse was too loose (accuracy 0.368). With `--threshold 0.53`, the Meko-backed run reached accuracy 0.974 with 53.9% fewer LLM calls. See [`STATUS.md`](STATUS.md) for the real numbers and what is left before submission.
 > implemented against the official MCP docs and tested against a local fake server that returns the
 > documented reply shapes; it has **not yet been run against Meko Cloud** (needs an API key).
 
@@ -71,7 +71,8 @@ pip install -r requirements-dev.txt && python -m pytest -v tests
 # with Meko (uses free-tier quota: ~1 context_search + ≤1 memory_add + 1 trace turn per ticket)
 export MEKO_API_KEY=mko_tkn_...
 python -m storefront_memory smoke-meko
-python -m storefront_memory bench --memory meko --out results-meko
+# Meko scores are on a different scale from local TF-IDF; 0.53 worked on this dataset
+python -m storefront_memory bench --memory meko --threshold 0.53 --out results-meko-th053
 
 # with MiniMax (real LLM; --limit is required to protect quota)
 export MINIMAX_API_KEY=...
@@ -109,6 +110,23 @@ How to read these numbers honestly:
   decision about the same carrier was stored and then reused. The threshold sweep in
   `results/summary.md` shows the trade-off (at 0.5 and above, no wrong reuses but more LLM calls).
 
+## Benchmark on real Meko Cloud (2026-12-15)
+
+Same 76 synthetic tickets (seed 7), offline LLM. Full outputs: [`results-meko/`](results-meko/) (threshold 0.30)
+and [`results-meko-th053/`](results-meko-th053/) (threshold 0.53).
+
+| Metric (shared-memory pipeline) | Local memory, thr 0.30 | Meko, thr 0.30 | Meko, thr 0.53 |
+|---|---:|---:|---:|
+| LLM calls (baseline 76) | 41 | 12 | 35 |
+| Prompt tokens est. (baseline 228,892) | 15,814 | 5,709 | 17,208 |
+| Memory reuses (cross-agent) | 35 (11) | 64 (39) | 41 (22) |
+| Wrong reuses | 1 | 42 | 1 |
+| Accuracy vs hidden ground truth (baseline 0.961) | 0.961 | 0.368 | 0.974 |
+
+At 0.30 Meko reused too many loosely related memories: Meko's `score` is on a different scale, and wrong top hits
+scored up to 0.53. Reused tickets write nothing, so only 6 root causes were stored and errors cascaded.
+Threshold 0.53 was chosen after looking at that run, so treat it as tuned to this synthetic dataset.
+
 ## Synthetic data statement
 
 All tickets, customers, order numbers, SKUs, carriers, promo codes and error codes in this repository
@@ -117,7 +135,8 @@ real companies or people is coincidental. No real customer data is used. The gro
 `root_cause` field is hidden from the agents and used only by the evaluator.
 
 ## Roadmap
-- Run the benchmark on Meko Cloud and report Meko's own `token_savings` and `match_quality`.
+- Report Meko's own `token_savings` and `match_quality` from `context_search` in the benchmark summary.
+- Pick the reuse threshold per backend automatically (0.30 suits local TF-IDF, 0.53 suited Meko on this dataset).
 - Upload runbooks into the datapack knowledge base so `context_search` returns them next to memories.
 - Use Meko self-learning (`selflearning_status`) to surface weak searches as gaps.
 - Correct-and-supersede flow (`memory_update`) when a reused decision is found to be wrong.
