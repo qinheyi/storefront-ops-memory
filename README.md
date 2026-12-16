@@ -9,8 +9,6 @@ trace you can ask to *explain*.
 Built for **ContextCon: Remember Everything** (themes "Never Solve It Twice" + "Do More With Fewer Tokens").
 
 > Status: MVP, now verified against **real Meko Cloud** (2026-12-15). With the default reuse threshold 0.30, which was tuned for the local TF-IDF memory, Meko reuse was too loose (accuracy 0.368). With `--threshold 0.53`, the Meko-backed run reached accuracy 0.974 with 53.9% fewer LLM calls. See [`STATUS.md`](STATUS.md) for the real numbers and what is left before submission.
-> implemented against the official MCP docs and tested against a local fake server that returns the
-> documented reply shapes; it has **not yet been run against Meko Cloud** (needs an API key).
 
 ## Architecture
 

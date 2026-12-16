@@ -69,3 +69,10 @@ of the 1,000 lifetime free context searches.
 4. Optional: run a small MiniMax sample on the Meko backend to show a real LLM (`--llm minimax --limit N`).
    Decide whether the default `--threshold` should depend on the backend. Consider uploading runbooks to the
    knowledge base.
+
+## 2026-12-16 morning update (Beijing)
+* Demo video made locally: `../demo/storefront-ops-memory-demo.mp4` (3:09, real terminal output from real Meko Cloud runs, English TTS narration + captions). Not uploaded.
+* Official page "What to submit": "A link to a video walkthrough of your project, under 5 minutes." + public GitHub repo + optional documentation. It does **not** say the video must be on YouTube, and names no host. Whether the HackerEarth submission form accepts a non-YouTube link (e.g. a GitHub release asset) can only be checked on the logged-in submission form.
+* Git history secret check (both commits 1e90386, 0247a48): no `.env`, the real Meko key and the MiniMax/OpenRouter/StepFun keys are not in any commit; only the fake `mko_tkn_test` appears in tests. Repo still private (anonymous GitHub API 404); local main is ahead of origin/main by 1 commit (0247a48 not pushed).
+* README still has a stale line under Status ("it has not yet been run against Meko Cloud"); fix before making the repo public.
+* Still not submitted to HackerEarth.
